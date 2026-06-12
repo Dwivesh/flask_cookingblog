@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Правка: {{ recipe.title }}{% endblock %}
+
+{% block content %}
+  <div class="auth-box wide">
+    <p class="eyebrow">Рецепт №{{ '%02d' % recipe.id }}</p>
+    <h1>Редактирование</h1>
+    <form method="post" class="auth-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>
+        Название
+        <input type="text" name="title" value="{{ recipe.title }}" required>
+      </label>
+      <label>
+        Краткое описание
+        <textarea name="summary" rows="2">{{ recipe.summary }}</textarea>
+      </label>
+      <label>
+        Шаги приготовления <span class="muted">(каждый шаг с новой строки)</span>
+        <textarea name="steps" rows="8">{{ recipe.steps | join('\n') }}</textarea>
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">Сохранить</button>
+        <a class="link-btn" href="{{ url_for('recipe_page', recipe_id=recipe.id) }}">Отмена</a>
+      </div>
+    </form>
+    <p class="muted">
+      Ингредиенты и граммовки в этой форме не правятся — для учебного примера
+      редактируем только текст. Расширить под ингредиенты несложно.
+    </p>
+  </div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Вход для админа{% endblock %}
+
+{% block content %}
+  <div class="auth-box">
+    <h1>Вход для администратора</h1>
+    <p class="muted">Редактировать рецепты может только администратор.</p>
+    <form method="post" class="auth-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>
+        Логин
+        <input type="text" name="username" autocomplete="username" required autofocus>
+      </label>
+      <label>
+        Пароль
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="primary-btn">Войти</button>
+    </form>
+  </div>
+{% endblock %}

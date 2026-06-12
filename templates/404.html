@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Рецепт не найден{% endblock %}
+
+{% block content %}
+  <div class="auth-box">
+    <h1>404 — рецепта нет</h1>
+    <p class="muted">Такого рецепта в тетради не нашлось.</p>
+    <p><a href="{{ url_for('index') }}">← ко всем рецептам</a></p>
+  </div>
+{% endblock %}

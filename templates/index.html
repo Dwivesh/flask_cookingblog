@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Кухонная тетрадь — все рецепты{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">{{ total }} рецептов в тетради</p>
+    <h1>Готовим по проверенным рецептам</h1>
+    <p class="lede">
+      Каждый рецепт — с граммовками. Нужны только ингредиенты? У любого рецепта
+      есть кнопка <em>JSON</em> — она отдаёт список продуктов в граммах для ваших
+      калькуляторов и приложений.
+    </p>
+  </section>
+
+  {% for category, recipes in categories.items() %}
+    <section class="category">
+      <h2 class="category-title">{{ category }}</h2>
+      <ul class="recipe-list">
+        {% for r in recipes %}
+          <li class="recipe-card">
+            <a class="recipe-link" href="{{ url_for('recipe_page', recipe_id=r.id) }}">
+              <span class="recipe-num">№{{ '%02d' % r.id }}</span>
+              <span class="recipe-name">{{ r.title }}</span>
+            </a>
+            <p class="recipe-summary">{{ r.summary }}</p>
+            <a class="api-chip" href="{{ url_for('recipe_api', recipe_id=r.id) }}">JSON</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+{% endblock %}
